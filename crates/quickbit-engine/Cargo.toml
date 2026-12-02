@@ -1,0 +1,21 @@
+[package]
+name = "quickbit-engine"
+description = "Independent, offline-first signal intelligence engine. No HTTP, no database, no auth."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+quickbit-engine-memory = { path = "../quickbit-engine-memory" }
+quickbit-engine-offline = { path = "../quickbit-engine-offline" }
+tokio.workspace = true

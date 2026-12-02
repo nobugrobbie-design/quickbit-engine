@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickBit — standalone engine demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17162b;
+        --muted: #6a6880;
+        --accent: #6d5efc;
+        --line: #e6e4f2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 500px at 10% -10%, #ece9ff 0, transparent 60%),
+          radial-gradient(700px 500px at 110% 10%, #e4fbf2 0, transparent 55%),
+          #fbfbfe;
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 64px 24px 140px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #20c997;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(34px, 6vw, 56px);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+      }
+      .lead {
+        max-width: 620px;
+        margin: 0 0 32px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 20px 60px rgba(23, 22, 43, 0.06);
+        backdrop-filter: blur(10px);
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      button.action {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 14px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      button.action:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      button.action.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #fff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .tile {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        background: #fff;
+      }
+      .tile strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+      }
+      .tile span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      code {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 6px;
+        background: #fff;
+        font-size: 12px;
+      }
+      footer {
+        margin-top: 32px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="eyebrow"><span class="dot"></span> standalone engine demo</span>
+      <h1>Feedback that becomes a decision.</h1>
+      <p class="lead">
+        This page runs the Rust engine locally. Click the floating feedback button,
+        type a message, or trigger a failure. The widget sends high-value events to
+        <code>POST /v1/widget/events</code>; the engine clusters them and returns a
+        ranked decision.
+      </p>
+
+      <section class="card">
+        <h2>Try a failure</h2>
+        <p>Each action produces a real signal in the demo scope.</p>
+        <div class="actions">
+          <button class="action primary" id="trigger-error">Trigger a JavaScript error</button>
+          <button class="action" id="trigger-rage">Rage click (click this 3×)</button>
+          <button class="action" id="trigger-slow">Slow interaction</button>
+          <button class="action" id="trigger-feedback">Open feedback</button>
+        </div>
+        <div class="grid">
+          <div class="tile">
+            <strong>Errors</strong>
+            <span>Captured with filename and line, deduplicated server-side.</span>
+          </div>
+          <div class="tile">
+            <strong>Frustration</strong>
+            <span>Rage clicks and mouse shakes become actionable signals.</span>
+          </div>
+          <div class="tile">
+            <strong>Feedback</strong>
+            <span>Free text is enriched, embedded, clustered, and ranked.</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        API key: <code>__API_KEY__</code> · Try
+        <code>GET /v1/intelligence</code> with the same key. For a custom tenant, open
+        <code>/demo?key=YOUR_KEY</code>.
+      </footer>
+    </main>
+
+    <script>
+      document.getElementById('trigger-error').addEventListener('click', function () {
+        window.setTimeout(function () {
+          throw new Error('Demo checkout failure: payment button did nothing');
+        }, 0);
+      });
+
+      document.getElementById('trigger-slow').addEventListener('click', function () {
+        var end = performance.now() + 900;
+        while (performance.now() < end) {
+          /* simulate a blocking interaction */
+        }
+      });
+
+      document.getElementById('trigger-feedback').addEventListener('click', function () {
+        var host = document.getElementById('quickbit-widget-host');
+        if (host && host.shadowRoot) {
+          var launcher = host.shadowRoot.querySelector('.qb-launcher');
+          if (launcher) {
+            launcher.click();
+          }
+        }
+      });
+    </script>
+
+    <script src="/widget.js" data-widget-key="__API_KEY__" data-api-url=""></script>
+  </body>
+</html>

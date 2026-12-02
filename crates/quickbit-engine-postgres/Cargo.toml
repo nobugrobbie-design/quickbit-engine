@@ -1,0 +1,28 @@
+[package]
+name = "quickbit-engine-postgres"
+description = "PostgreSQL adapter for the QuickBit engine (SQLx + embedded migrations)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+quickbit-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx = { version = "0.8", features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "json",
+    "migrate",
+    "macros",
+] }
+uuid.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "quickbit-engine-memory"
+description = "In-memory SignalStore adapter for quickbit-engine (zero configuration)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+quickbit-engine.workspace = true
+uuid.workspace = true

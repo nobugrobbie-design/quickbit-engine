@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/quickbit-engine",
+    "crates/quickbit-engine-memory",
+    "crates/quickbit-engine-offline",
+    "crates/quickbit-engine-postgres",
+    "crates/quickbit-engine-llm",
+    "crates/quickbit-engine-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+quickbit-engine = { path = "crates/quickbit-engine", version = "0.1.0" }
+quickbit-engine-memory = { path = "crates/quickbit-engine-memory", version = "0.1.0" }
+quickbit-engine-offline = { path = "crates/quickbit-engine-offline", version = "0.1.0" }
+quickbit-engine-postgres = { path = "crates/quickbit-engine-postgres", version = "0.1.0" }
+quickbit-engine-llm = { path = "crates/quickbit-engine-llm", version = "0.1.0" }
+
+actix-cors = "0.7"
+actix-web = "4.9"
+async-trait = "0.1"
+blake2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.10", features = ["serde", "v4"] }
+whatlang = "0.16"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

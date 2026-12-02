@@ -1,0 +1,36 @@
+name: quickbit-rust
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quickbit
+      POSTGRES_PASSWORD: quickbit
+      POSTGRES_DB: quickbit
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quickbit -d quickbit"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  engine:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      BIND: 0.0.0.0:8080
+      DATABASE_URL: postgres://quickbit:quickbit@postgres:5432/quickbit
+      QUICKBIT_DEMO_SERVER_KEY: ${QUICKBIT_DEMO_SERVER_KEY:-qb_demo_server}
+      QUICKBIT_DEMO_WIDGET_KEY: ${QUICKBIT_DEMO_WIDGET_KEY:-qb_demo_widget}
+      QUICKBIT_LIVE_API_URL: ${QUICKBIT_LIVE_API_URL:-}
+      QUICKBIT_LIVE_API_CACHE_TTL_SECONDS: ${QUICKBIT_LIVE_API_CACHE_TTL_SECONDS:-60}
+      RUST_LOG: info,actix_web=info
+    ports:
+      - "${QUICKBIT_PORT:-8080}:8080"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

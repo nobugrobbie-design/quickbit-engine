@@ -1,0 +1,220 @@
+//! Detailed v2 lexicon and impact terms.
+
+pub(crate) const DETAIL_NEGATIVE: &[&str] = &[
+    "broken", "broke", "bad", "error", "fail", "failed", "crash", "cannot", "can't", "unable",
+    "ugly", "feio", "feia", "issue", "slow", "timeout", "falhando", "falha", "falhou", "quebrado",
+    "quebrou", "erro", "ruim", "lento", "demorado",
+];
+
+pub(crate) const DETAIL_POSITIVE: &[&str] = &[
+    "love",
+    "great",
+    "excellent",
+    "awesome",
+    "amazing",
+    "fast",
+    "easy",
+    "ótimo",
+    "ótima",
+    "excelente",
+    "rápido",
+    "fácil",
+];
+
+pub(crate) const DETAIL_CATEGORIES: &[(&str, &[&str])] = &[
+    (
+        "login",
+        &[
+            "login",
+            "log in",
+            "signin",
+            "sign in",
+            "password",
+            "authentication",
+            "auth",
+            "logar",
+            "entrar",
+        ],
+    ),
+    (
+        "checkout",
+        &[
+            "checkout",
+            "check out",
+            "cart",
+            "order",
+            "purchase",
+            "payment page",
+            "pagamento",
+            "compra",
+            "pedido",
+            "carrinho",
+            "pagar",
+        ],
+    ),
+    (
+        "billing",
+        &[
+            "billing",
+            "invoice",
+            "subscription",
+            "charge",
+            "payment",
+            "refund",
+            "fatura",
+            "assinatura",
+            "cobrança",
+            "cobranca",
+        ],
+    ),
+    ("export", &["export", "csv", "download"]),
+    ("dashboard", &["dashboard"]),
+    ("search", &["search", "find", "busca"]),
+    (
+        "settings",
+        &["settings", "configuration", "configuração", "configuracao"],
+    ),
+    ("api", &["api", "endpoint", "webhook"]),
+    (
+        "notifications",
+        &[
+            "notification",
+            "alert",
+            "email",
+            "notificação",
+            "notificacao",
+        ],
+    ),
+    (
+        "ui",
+        &[
+            "button",
+            "layout",
+            "design",
+            "interface",
+            "color",
+            "font",
+            "visual",
+            "ugly",
+            "feio",
+            "feia",
+            "botão",
+            "botao",
+        ],
+    ),
+];
+
+pub(crate) const DETAIL_INTENTS: &[(&str, &[&str])] = &[
+    (
+        "bug",
+        &[
+            "broken",
+            "break",
+            "broke",
+            "error",
+            "fail",
+            "fails",
+            "failed",
+            "crash",
+            "cannot",
+            "can't",
+            "unable",
+            "doesn't work",
+            "does not work",
+            "not working",
+            "issue",
+            "exception",
+            "falhando",
+            "falha",
+            "falhou",
+            "quebrado",
+            "quebrou",
+            "erro",
+            "ruim",
+        ],
+    ),
+    (
+        "performance",
+        &[
+            "slow",
+            "latency",
+            "lag",
+            "takes too long",
+            "timeout",
+            "timed out",
+            "lento",
+            "lenta",
+            "demorado",
+        ],
+    ),
+    (
+        "usability",
+        &[
+            "confusing",
+            "confuso",
+            "hard to use",
+            "ugly",
+            "feio",
+            "feia",
+            "layout",
+            "design",
+            "button",
+            "botão",
+            "botao",
+        ],
+    ),
+    (
+        "request",
+        &[
+            "add",
+            "need",
+            "would like",
+            "feature",
+            "please",
+            "support",
+            "quero",
+            "gostaria",
+        ],
+    ),
+    (
+        "praise",
+        &[
+            "love",
+            "great",
+            "excellent",
+            "awesome",
+            "amazing",
+            "ótimo",
+            "ótima",
+            "excelente",
+        ],
+    ),
+];
+
+pub(crate) const TRANSACTIONAL: &[&str] = &[
+    "checkout",
+    "payment",
+    "billing",
+    "cart",
+    "order",
+    "subscription",
+    "purchase",
+];
+
+pub(crate) const KEYWORD_STOP: &[&str] = &[
+    "the", "a", "an", "is", "are", "to", "of", "and", "or", "in", "on", "for", "users", "user",
+    "this", "that", "very",
+];
+
+pub(crate) const ENTITY_TERMS: &[&str] = &[
+    "login",
+    "password reset",
+    "checkout",
+    "billing",
+    "export",
+    "button",
+    "api",
+    "javascript",
+    "payment",
+    "dashboard",
+];
